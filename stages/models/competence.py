@@ -1,5 +1,4 @@
 from django.db import models
-from .offre import Offre
 
 class Competence(models.Model):
     class ListeCompetences(models.TextChoices):
@@ -14,10 +13,7 @@ class Competence(models.Model):
         choices= ListeCompetences,
     )
     
-    offres = models.ManyToManyField(
-                Offre,
-                related_name="competences",
-               )
+   
    
     class Meta:
         ordering = ["libelle"]

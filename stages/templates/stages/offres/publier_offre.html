@@ -1,0 +1,135 @@
+{% extends 'stages/base.html' %}
+{% load static %}
+{% block titre %}Publier offre{% endblock titre %}
+
+{% block contenu %}
+<style>
+    .form-container {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 30px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    .form-title {
+        margin-top: 0;
+        margin-bottom: 24px;
+        color: #1a1a1a;
+        font-size: 24px;
+        font-weight: 600;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        color: #4a5568;
+        font-weight: 500;
+        font-size: 14px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 10px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 15px;
+        color: #334155;
+        background-color: #fff;
+        box-sizing: border-box;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    .row {
+        display: flex;
+        gap: 16px;
+    }
+
+    .col {
+        flex: 1;
+    }
+
+    .competences-section {
+        margin: 24px 0;
+    }
+
+    .competences-title {
+        font-size: 14px;
+        font-weight: 500;
+        color: #4a5568;
+        margin-bottom: 12px;
+    }
+
+    .competences-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 11fr));
+        gap: 10px;
+    }
+
+    .checkbox-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 12px;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        color: #475569;
+        transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .checkbox-label:hover {
+        background-color: #f8fafc;
+        border-color: #cbd5e1;
+    }
+
+    .checkbox-input {
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 12px;
+        background-color: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        margin-top: 10px;
+    }
+
+    .btn-submit:hover {
+        background-color: #1d4ed8;
+    }
+</style>
+
+<div class="form-container">
+    <h2 class="form-title">Publier une offre de stage</h2>
+
+    <form action="" method="post">
+        {% csrf_token %}
+        {{form}}
+        <button type="submit" class="btn-submit">Publier l'offre</button>
+    </form>
+
+
+</div>
+{% endblock contenu %}

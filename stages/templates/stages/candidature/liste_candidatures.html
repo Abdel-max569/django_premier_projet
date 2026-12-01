@@ -1,0 +1,33 @@
+{% extends "stages/base.html" %}
+{% load static %}
+{% block titre %} Toutes les candidature {% endblock %}
+{% block contenu %}
+
+<!-- Lien vers le fichier CSS dédié -->
+<link rel="stylesheet" href="{% static 'stages/css/liste_offres.css' %}" />
+
+<h1>Toutes les offres</h1>
+
+{% if candidatures %}
+<table class="modern-table" border="1" cellpadding=5 cellspaccing=0>
+    <thead>
+        <tr>
+            <th>Titre de l'offre</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        {% for candidature in candidatures %}
+        <tr>
+            <td><a href="{% url 'stages:detail_offre' offre.pk %}">{{ candidature.offre.titre }}</a></td>
+
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-message">Aucune candidature trouvée.</div>
+{% endif %}
+
+{% endblock %}
+

@@ -1,0 +1,39 @@
+        <div class="form-group">
+            <label for="titre">Titre de l'offre</label>
+            <input type="text" id="titre" name="titre" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" class="form-control" rows="5" required></textarea>
+        </div>
+
+        <div class="row">
+            <div class="form-group col">
+                <label for="date_debut">Date de début</label>
+                <input type="date" id="date_debut" name="date_debut" class="form-control" required>
+            </div>
+
+            <div class="form-group col">
+                <label for="date_fin">Date de fin</label>
+                <input type="date" id="date_fin" name="date_fin" class="form-control" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="nb_places">Nombre de places</label>
+            <input type="number" id="nb_place" name="nb_place" class="form-control" min="1" value="1" required>
+        </div>
+
+        <div class="competences-section">
+            <div class="competences-title">Compétences requises</div>
+            <div class="competences-grid">
+                {% for competence in competences %}
+                <label class="checkbox-label" for="comp_{{ competence.pk }}">
+                    <input type="checkbox" id="comp_{{ competence.pk }}" name="competences" value="{{ competence.pk }}"
+                        class="checkbox-input">
+                    <span>{{ competence.libelle }}</span>
+                </label>
+                {% endfor %}
+            </div>
+        </div>

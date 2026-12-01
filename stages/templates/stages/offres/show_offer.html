@@ -1,15 +1,193 @@
 {% extends "stages/base.html" %}
 {% load static %}
-{% block titre %} L'offre : {{ offre.titre }} {% endblock %} 
+
+{% block titre %} L'offre : {{ offre.titre }} {% endblock %}
+
 {% block contenu %}
+<style>
+    /* --- Conteneur principal épuré (pas de box, pas de shadow) --- */
+    .offre-page {
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 0 20px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        color: #333333;
+        line-height: 1.6;
+    }
 
-<!-- Lien vers le fichier CSS dédié -->
-<link rel="stylesheet" href="{% static 'stages/css/detail_offre.css' %}" />
+    /* --- En-tête --- */
+    .offre-titre {
+        font-size: 2.4rem;
+        color: #111111;
+        margin-bottom: 8px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+    }
 
-<h1>L'offre : {{ offre.titre }}</h1>
-<p>{{offre.description}}</p>
+    .offre-entreprise {
+        font-size: 1.2rem;
+        color: #666666;
+        margin-top: 0;
+        margin-bottom: 25px;
+    }
+
+    .lien-entreprise {
+        color: #0066cc;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .lien-entreprise:hover {
+        text-decoration: underline;
+    }
+
+    /* --- Ligne d'infos clés minimaliste (séparée par des lignes simples) --- */
+    .offre-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 15px;
+        padding: 15px 0;
+        border-top: 1px solid #e5e5e5;
+        border-bottom: 1px solid #e5e5e5;
+        margin-bottom: 35px;
+        color: #555555;
+        font-size: 0.95rem;
+    }
+
+    .meta-label {
+        font-weight: 600;
+        color: #111111;
+    }
+
+    .meta-point {
+        color: #cccccc;
+        user-select: none;
+    }
+
+    /* --- Sections de contenu --- */
+    .offre-section {
+        margin-bottom: 35px;
+    }
+
+    .section-titre {
+        font-size: 1.35rem;
+        color: #111111;
+        margin-bottom: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .description-texte {
+        color: #444444;
+        white-space: pre-line;
+        /* Respecte les retours à la ligne saisis dans le formulaire */
+    }
+
+    /* --- Liste des compétences stylisée --- */
+    .liste-competences {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .competence-item {
+        position: relative;
+        padding-left: 20px;
+        margin-bottom: 10px;
+        color: #444444;
+    }
+
+    /* Utilisation d'un tiret élégant à la place de la puce standard */
+    .competence-item::before {
+        content: "—";
+        position: absolute;
+        left: 0;
+        color: #0066cc;
+        font-weight: bold;
+    }
+
+    .competence-item.vide::before {
+        content: "";
+    }
+
+    .competence-item.vide {
+        font-style: italic;
+        color: #888888;
+        padding-left: 0;
+    }
+</style>
+
+<div class="offre-page">
+
+    <!-- En-tête -->
+    <header>
+        <h1 class="offre-titre">L'offre : {{ offre.titre }}</h1>
+        {% if offre.entreprise %}
+        <p class="offre-entreprise">
+            Par <a href="{% url 'stages:detail_entreprise' offre.entreprise.id %}"
+                class="lien-entreprise">{{offre.entreprise.nom }}</a>
+        </p>
+        {% endif %}
+    </header>
+
+    <!-- Informations clés textuelles et alignées -->
+    <div class="offre-meta">
+        <span><span class="meta-label">Début :</span> {{ offre.date_debut|date:"d/m/Y" }}</span>
+        <span class="meta-point">•</span>
+        <span><span class="meta-label">Fin :</span> {{ offre.date_fin|date:"d/m/Y" }}</span>
+        <span class="meta-point">•</span>
+        <span><span class="meta-label">Places disponibles :</span> {{ offre.nb_place }}</span>
+    </div>
+
+    <!-- Description -->
+    <section class="offre-section">
+        <h2 class="section-titre">Description du poste</h2>
+        <p class="description-texte">{{ offre.description }}</p>
+    </section>
+
+    <!-- Compétences -->
+    <section class="offre-section">
+        <h2 class="section-titre">Compétences requises</h2>
+        <ul class="liste-competences">
+            {% for competence in offre.competences.all %}
+            <li class="competence-item">{{ competence.libelle }}</li>
+            {% empty %}
+            <li class="competence-item vide">Aucune compétence spécifique requise.</li>
+            {% endfor %}
+        </ul>
+
+    </section>
+
+    <section>
+
+        <h2>Candidature</h2>
+
+        {% if offre.candidatures.all %}
+
+        {% for candidature in offre.candidatures.all %}
+        <div style="display: flex; gap: 5px;">
+            <li>{{ candidature.date_depot }}</li>
+            <strong>{{ candidature.statut }}</strong>
+
+            {% if candidature.statut == "depose" or candidature.statut == '"' %}
+            <form action="{% url 'stages:changer_statut' candidature.pk %}" method="post">
+                {% csrf_token %}
+                <button name="status" value="refuse">Refuser ❌️</button>
+                <button name="status" value="retenue">Retenir ✅️</button>
+            </form>
+            {% endif %}
 
 
-<a href="{% url 'stages:detail_entreprise' offre.entreprise.id %}">{{ offre.entreprise.nom }}</a>
+        </div>
+        {% endfor %}
 
+        {% endif %}
+
+
+        <a href="{% url 'stages:candidate_offre' offre.pk 1 %}">candidater</a>
+
+    </section>
+</div>
 {% endblock %}
