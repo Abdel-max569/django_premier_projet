@@ -1,0 +1,19 @@
+{% extends 'stages/base.html' %}
+{% load static %}
+{% block titre %}Candidater a une offre{% endblock titre %}
+
+{% block contenu %}
+
+
+<div class="form-container">
+    <h2 class="form-title">Candidater a une offre</h2>
+
+    <form action="" method="post">
+        {% csrf_token %}
+        {{form}}
+        <button type="submit" class="btn-submit">Candidater</button>
+    </form>
+
+
+</div>
+{% endblock contenu %}

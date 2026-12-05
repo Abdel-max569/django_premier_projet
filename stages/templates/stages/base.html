@@ -1,0 +1,34 @@
+{% load static %}
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>{% block titre %}Stage{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'stages/css/style.css' %}" />
+  </head>
+  <body>
+    <nav style="display: flex; justify-content: space-around; align-items: center;">
+      <a href="{% url 'stages:liste_offres' %}" style="font-weight: bold; text-decoration: none;">
+        Suivie stage
+      </a>
+
+      <ul style="list-style-type: none; display: flex; gap: 15px; margin: 0; padding: 0;">
+        <li><a href="{% url 'stages:liste_offres' %}">Offres</a></li>
+        <li><a href="{% url 'stages:liste_entreprises' %}">Entreprises</a></li>
+        
+        {% if user.is_authenticated %}
+          <form action="{% url 'logout'  %}"  method="post">
+            {% csrf_token %}
+            {{ user.username }} <button>Deconnexion</button>
+          </form>
+        {% else %}
+          <a href="{% url 'login' %}">Connexion</a>
+            
+        {% endif %}
+          
+      </ul>
+    </nav>
+
+    <main>{% block contenu %}{% endblock %}</main>
+  </body>
+</html>
