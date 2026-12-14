@@ -1,16 +1,19 @@
 from stages.models import Offre ,Etudiant,Candidature
 from stages.forms import CandidatureForm
 from django.shortcuts import get_object_or_404, render ,redirect
+from django.contrib.auth.decorators import login_required,permission_required
+from django.http.response import HttpResponseForbidden
 
-
-def candidate_offre(request,offre_id ,etudiant_id):
+@login_required
+@permission_required("stages.add_candidature",raise_exception=True)
+def candidate_offre(request,offre_id):
     offre = get_object_or_404(
         Offre,
         pk=offre_id
     )
     etudiant = get_object_or_404(
         Etudiant,
-        pk= etudiant_id
+        user= request.user
     )
     if request.method == "POST":
         print("request.method")
@@ -34,12 +37,23 @@ def candidate_offre(request,offre_id ,etudiant_id):
         "form":form
     })
 
+
+
+@login_required
 def changer_statut(request,candidature_id):
-    candidature = get_object_or_404(
-        Candidature,
-        pk=candidature_id
-    )
-    
+    user = request.user
+
+    try:
+        candidature = Candidature.objects.get(
+            pk=candidature_id,
+            offre__entreprise__tuteurs__user = user
+        )
+    except Candidature.DoesNotExist:
+        return HttpResponseForbidden(
+            "Vous n'etes pas autoriser a changer le status d'une candidature"
+            )
+        
+        
     if request.method == "POST":
         print(request.POST.get("status"))
         status = request.POST.get("status")
@@ -49,3 +63,4 @@ def changer_statut(request,candidature_id):
     
 
     return redirect("stages:detail_offre" , candidature.offre.id)
+

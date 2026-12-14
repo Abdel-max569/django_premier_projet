@@ -12,7 +12,7 @@ urlpatterns = [
     path ('entreprises/',entreprise.liste_entreprises,
             name="liste_entreprises"),
     
-    path("offres/publier/<int:entreprise_id>/",offres.publier_offre,name="publier_offre"),
+    path("offres/publier/",offres.publier_offre,name="publier_offre"),
     
     path('entreprises/<int:entreprise_id>', entreprise.detail_entreprise, name="detail_entreprise"),
     
@@ -20,7 +20,7 @@ urlpatterns = [
     
     path('offres/<int:offre_id>', offres.show_offer, name="detail_offre"),
     
-    path('offres/<int:offre_id>/<int:etudiant_id>', candidature.candidate_offre, name="candidate_offre"),
+    path('offres/<int:offre_id>/candidater', candidature.candidate_offre, name="candidate_offre"),
     
     path('changer/statut/<int:candidature_id>', candidature.changer_statut, name="changer_statut"),
 ]

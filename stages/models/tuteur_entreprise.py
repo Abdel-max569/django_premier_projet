@@ -11,7 +11,7 @@ class TuteurEntreprise(Personne):
     
     entreprise = models.ForeignKey(
         Entreprise, 
-        related_name="entreprise",
+        related_name="tuteurs",
         on_delete=models.CASCADE
     )
     

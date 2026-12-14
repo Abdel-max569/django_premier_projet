@@ -1,6 +1,8 @@
 from django.shortcuts import get_object_or_404, render ,redirect
 from django.http import HttpRequest, HttpResponse
 from stages.forms import OffresForm
+from django.contrib.auth.decorators import login_required , permission_required
+
 
 from ..models import Entreprise ,Competence,Offre
 
@@ -22,11 +24,12 @@ def show_offer(request:HttpRequest , offre_id:int):
         {"offre":get_object_or_404(Offre,pk=offre_id)}
     )
     
-    
-def publier_offre(request:HttpRequest , entreprise_id: int)->HttpResponse:
+@login_required
+@permission_required("stages.add_offre",raise_exception=True)
+def publier_offre(request:HttpRequest)->HttpResponse:
     entreprise = get_object_or_404(
         Entreprise,
-        pk=entreprise_id
+        pk=request.user.id
     )    
     competences = Competence.objects.all()
     

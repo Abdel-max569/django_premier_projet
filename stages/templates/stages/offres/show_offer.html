@@ -185,9 +185,13 @@
 
         {% endif %}
 
-
-        <a href="{% url 'stages:candidate_offre' offre.pk 1 %}">candidater</a>
-
+        
+        {% if perms.stages.add_candidature %}
+             <a href="{% url 'stages:candidate_offre' offre.pk %}">candidater</a>
+        {% endif %}
+            
+       
     </section>
+    
 </div>
 {% endblock %}
