@@ -5,6 +5,7 @@ from django.contrib.admin import ModelAdmin
 from stages.models.etudiant import Etudiant
 from stages.models.offre import Offre
 from stages.models.stage import Stage
+from stages.models.convention import Convention
 
 from .models import Entreprise
 from stages.models.entreprise import Entreprise
@@ -55,4 +56,9 @@ class EnseignantReferentAdmin(admin.ModelAdmin):
 class TuteurEntrepriseAdmin(admin.ModelAdmin):
     list_display = ["nom","prenom","sexe"] 
     search_fields = ["nom","prenom","sexe"] 
+
+@admin.register(Convention)
+class ConventionAdmin(admin.ModelAdmin):
+    list_display = ["numero","stage","date_signature"] 
+    search_fields = ["numero","date_signature"] 
                                   

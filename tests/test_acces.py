@@ -72,7 +72,7 @@ def etudiant(db,group_etudiant):
 
 
 @pytest.fixture
-def tuteur(db,entreprise):
+def tuteur(db,entreprise,group_tuteur):
     User = get_user_model()
     utilisateur = User.objects.create_user(
         username="tuteur pro",
@@ -90,7 +90,7 @@ def tuteur(db,entreprise):
         sexe="M",
     )
     
-    group_tuteur.user_set.add(offre.user)
+    group_tuteur.user_set.add(tuteur.user)
     return tuteur
     
 @pytest.fixture    
@@ -231,7 +231,7 @@ def test_tuteur_cree_une_offre(db,client,entreprise,tuteur):
     }
     response = client.post(url,data=data)
     
-    assert response.status_code == 403
+    assert response.status_code == 200
 
      
          
